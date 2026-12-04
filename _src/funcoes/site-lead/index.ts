@@ -54,7 +54,7 @@ const QUARTOS: Record<string, string> = {
 const DORES: Record<string, string> = {
   "vazia-fora-feriado": "Vazia fora dos feriados",
   "cheia-conta-nao-fecha": "Cheia, mas a conta não fecha",
-  "comissao": "Comissão alta no Booking e no Airbnb",
+  "comissao": "Comissão alta no Booking e na Decolar",
   "whatsapp-noite": "WhatsApp sem resposta à noite",
   "organizar-precos": "Precisa organizar preços e canais",
 };

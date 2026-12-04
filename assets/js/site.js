@@ -9,7 +9,9 @@
 
   /* ---------- Configuração ---------- */
   var CORAL = window.CORAL = {
-    whatsapp: '5581991351085',
+    // Um número por área: Consultoria e Coral Tech (Carol). Na página da Coral Tech
+    // o padrão é o da Tech; data-wa-linha num link força uma das duas.
+    whatsapp: { consultoria: '5581991351085', tech: '5581992424331' },
     // Destino do formulário: Edge Function site-lead (Supabase), que grava em
     // site_leads e avisa o time por e-mail. Fonte em _src/funcoes/site-lead.
     leadEndpoint: 'https://ysjfexcqbwsxwksyevwt.supabase.co/functions/v1/site-lead',
@@ -117,20 +119,21 @@
   }
 
   /* ---------- WhatsApp com origem (sem dado pessoal na URL) ---------- */
-  function linkWhats(msg, local) {
+  function linkWhats(msg, local, linha) {
+    linha = linha || (pagina === 'tech' ? 'tech' : 'consultoria');
     var o = origem(), partes = [];
     if (o.utm_source) partes.push(o.utm_source);
     if (o.utm_medium) partes.push(o.utm_medium);
     if (o.utm_campaign) partes.push(o.utm_campaign);
     var codigo = '[' + pagina + ':' + local + (partes.length ? ' · ' + partes.join('/') : '') + ']';
-    return 'https://wa.me/' + CORAL.whatsapp + '?text=' + encodeURIComponent(msg + '\n\n' + codigo);
+    return 'https://wa.me/' + (CORAL.whatsapp[linha] || CORAL.whatsapp.consultoria) + '?text=' + encodeURIComponent(msg + '\n\n' + codigo);
   }
   CORAL.linkWhats = linkWhats;
   function montaWhats() {
     $$('a[data-wa]').forEach(function (a) {
       var local = a.getAttribute('data-wa');
       var msg = a.getAttribute('data-wa-msg') || 'Olá! Vim pelo site da Coral e quero conversar sobre a minha hospedagem.';
-      a.href = linkWhats(msg, local);
+      a.href = linkWhats(msg, local, a.getAttribute('data-wa-linha'));
       a.target = '_blank';
       a.rel = 'noopener';
       a.addEventListener('click', function () { track('whatsapp_click', { local: local }); });
@@ -177,7 +180,10 @@
     var pausadoPeloUsuario = reduzMovimento, suspenso = false;
     raiz.style.setProperty('--duracao', duracao / 1000 + 's');
 
+    var primeira = true;
     function mostra(i, anunciar) {
+      // A primeira cena já chega visível; a animação de entrada fica para as trocas
+      if (primeira) primeira = false; else raiz.classList.add('trocou');
       atual = (i + cenas.length) % cenas.length;
       cenas.forEach(function (c, k) { c.classList.toggle('ativa', k === atual); c.setAttribute('aria-hidden', k === atual ? 'false' : 'true'); });
       pontos.forEach(function (p, k) { p.setAttribute('aria-current', k === atual ? 'true' : 'false'); });

@@ -217,7 +217,7 @@
   /* ---------- Campanhas ---------- */
   var campCaixa = $('camp-whats');
   if (campCaixa) {
-    var campAtual = 0, campTimers = [];
+    var campAtual = 0, campTimers = [], campVisto = false;
     function mostraCamp(i) {
       campTimers.forEach(clearTimeout); campTimers = [];
       campAtual = i;
@@ -229,9 +229,23 @@
       $('camp-autorizaram').textContent = c.recebem;
       $('camp-envio').textContent = c.envio;
       campCaixa.innerHTML = '';
-      c.msgs.forEach(function (m, k) {
-        if (reduz) { campCaixa.appendChild(bolha(m)); return; }
-        campTimers.push(setTimeout(function () { campCaixa.appendChild(bolha(m)); }, 250 + k * 700));
+      // As mensagens só tocam quando o celular da campanha está na tela
+      if (!campVisto) return;
+      if (reduz) { c.msgs.forEach(function (m) { campCaixa.appendChild(bolha(m)); }); return; }
+      var t = 300;
+      c.msgs.forEach(function (m) {
+        if (m.t === 'out') {
+          campTimers.push(setTimeout(function () {
+            var dig = document.createElement('div'); dig.className = 'digitando'; dig.setAttribute('aria-hidden', 'true');
+            dig.innerHTML = '<i></i><i></i><i></i>'; campCaixa.appendChild(dig);
+          }, t));
+          t += 1100;
+        }
+        t += m.t === 'out' ? 300 : 600;
+        campTimers.push(setTimeout(function () {
+          var dig = campCaixa.querySelector('.digitando'); if (dig) dig.remove();
+          campCaixa.appendChild(bolha(m));
+        }, t));
       });
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-camp]'), function (b) {
@@ -241,7 +255,13 @@
         track('campanha_modelo', { modelo: b.querySelector('strong').textContent });
       });
     });
-    $('camp-repetir').addEventListener('click', function () { mostraCamp(campAtual); });
+    $('camp-repetir').addEventListener('click', function () { campVisto = true; mostraCamp(campAtual); });
+    // Textos já preenchidos; a conversa começa quando o celular aparece na tela
     mostraCamp(0);
+    function campInicia() { if (campVisto) return; campVisto = true; mostraCamp(campAtual); }
+    if ('IntersectionObserver' in window) {
+      var campIo = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { campInicia(); campIo.disconnect(); } }, { threshold: .3 });
+      campIo.observe(campCaixa);
+    } else campInicia();
   }
 })();

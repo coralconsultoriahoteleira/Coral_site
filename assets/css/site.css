@@ -350,6 +350,10 @@ h1 .h1-frase { display: block; }
 @media (prefers-reduced-motion: no-preference) { .js .cena.ativa { animation: entra .45s ease; } }
 @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (min-width: 900px) { .cena { grid-template-columns: 6fr 6fr; gap: var(--s7); align-items: center; } }
+/* A primeira cena já aparece pronta; só as trocas animam */
+.js [data-carrossel]:not(.trocou) .cena.ativa { animation: none; }
+/* No banner a foto é o fundo: o texto ocupa uma coluna só, até o limite do .slide-conteudo */
+@media (min-width: 900px) { .hero-banner .cena { grid-template-columns: 1fr; } }
 .cena img { border-radius: var(--r3); aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
 .cena-num { font-size: .875rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--agua); }
 .cena h3 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem); font-weight: 500; margin-top: var(--s3); }
@@ -650,6 +654,13 @@ fieldset.campo legend { margin-bottom: var(--s2); padding: 0; }
 .cookies strong { color: var(--tinta); }
 .cookies .acoes { gap: var(--s2); }
 .cookies .btn { min-height: 44px; padding: var(--s2) var(--s4); font-size: .94rem; }
+/* Celular: aviso mais baixo, para não cobrir os botões do primeiro bloco */
+@media (max-width: 639px) {
+  .cookies { left: var(--s2); right: var(--s2); bottom: var(--s2); padding: var(--s3) var(--s4); gap: var(--s2); }
+  .cookies p { font-size: .8rem; line-height: 1.4; }
+  .cookies .acoes { display: flex; flex-wrap: nowrap; }
+  .cookies .btn { flex: 1; min-height: 40px; padding: var(--s2) var(--s3); font-size: .875rem; }
+}
 
 /* ---------- Diálogo / lightbox ---------- */
 .dialogo { border: 0; padding: 0; background: transparent; max-width: min(1200px, 96vw); width: 100%; max-height: 92vh; }

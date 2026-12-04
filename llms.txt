@@ -1,12 +1,12 @@
 # Coral Consultoria Hoteleira
 
-> Consultoria hoteleira para pousadas e hotéis de pequeno porte em todo o Brasil, com atendimento remoto. Um especialista dedicado da Coral cuida do comercial da hospedagem todos os dias: preço da diária, Booking, Airbnb e demais canais, campanhas e venda direta. O dono continua cuidando da operação. A Coral também oferece a Carol, chatbot de WhatsApp com CRM para hospedagens.
+> Consultoria hoteleira para pousadas e hotéis de pequeno porte em todo o Brasil, com atendimento remoto. Um especialista dedicado da Coral cuida do comercial da hospedagem todos os dias: preço da diária, Booking, Decolar e demais canais, campanhas e venda direta. O dono continua cuidando da operação. A Coral também oferece a Carol, chatbot de WhatsApp com CRM para hospedagens.
 
 ## Consultoria (revenue management para pousadas e hotéis)
 
 - Cada hospedagem tem um especialista responsável, com um time e o painel Coral Intelligence por trás. Não é central de atendimento.
 - Rotina: análise diária de reservas, preços e concorrência; ajuste de diária, mínimo de noites e promoções nos canais; preparação de feriados e eventos; campanhas para dias fracos; reuniões frequentes de alinhamento e apresentação de resultados.
-- Trabalha dentro dos canais e sistemas que a hospedagem já usa (Booking.com, Airbnb, Expedia, Hotels.com, CVC, Omnibees, HSystem, Hospedin, Silbeck, HotelFlow, Climber). Não exige trocar de sistema. As marcas indicam compatibilidade, não parceria oficial.
+- Trabalha dentro dos canais e sistemas que a hospedagem já usa (Booking.com, Decolar, Expedia, Hotels.com, CVC, Omnibees, HSystem, Hospedin, Silbeck, HotelFlow, Climber). Não exige trocar de sistema. As marcas indicam compatibilidade, não parceria oficial.
 - Nenhuma regra da casa muda sem aprovação do dono.
 - Diagnóstico sem custo e sem contrato longo. O valor é apresentado depois do diagnóstico.
 - Resultados agregados das pousadas e hotéis independentes acompanhados, crescimento acumulado de 2023 a 2025: +60% de faturamento, +45% de reservas diretas, +20% de diária média. Resultados variam conforme localização, operação e estágio do negócio.
@@ -27,7 +27,7 @@
 
 ## Contato
 
-- WhatsApp: +55 81 99135-1085 (https://wa.me/5581991351085)
-- E-mail: Coral.consultoriahoteleira@gmail.com
+- Consultoria: WhatsApp +55 81 99135-1085 (https://wa.me/5581991351085), e-mail atendimento@consultoriacoral.com.br
+- Coral Tech (Carol): WhatsApp +55 81 99242-4331 (https://wa.me/5581992424331), e-mail tech@consultoriacoral.com.br
 - Instagram: https://www.instagram.com/consultoriacoral/
 - LinkedIn: https://www.linkedin.com/company/coral-consultoria-hoteleira/
