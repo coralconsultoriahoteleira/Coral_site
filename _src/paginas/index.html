@@ -1,0 +1,515 @@
+<!--META
+{
+  "saida": "index.html",
+  "caminho": "/",
+  "chave": "consultoria",
+  "titulo": "Consultoria Hoteleira para Pousadas e Hotéis | Coral",
+  "descricao": "Um especialista da Coral cuida do preço da diária, dos canais e da venda direta da sua pousada ou hotel, todo dia. Diagnóstico sem custo, sem contrato longo.",
+  "og": "/assets/img/og-consultoria.jpg",
+  "og_alt": "O comercial da sua hospedagem nas mãos de um especialista. Coral, consultoria hoteleira para pousadas e hotéis de pequeno porte.",
+  "wa_topo": "Olá! Vim pelo site da Coral e quero entender como funciona a consultoria para a minha hospedagem.",
+  "preload": "<link rel=\"preload\" href=\"/assets/fonts/source-serif-4-500.woff2\" as=\"font\" type=\"font/woff2\" crossorigin /> <link rel=\"preload\" as=\"image\" type=\"image/avif\" imagesrcset=\"/assets/img/varanda-pousada-praia-amanhecer-640.avif 640w, /assets/img/varanda-pousada-praia-amanhecer-960.avif 960w, /assets/img/varanda-pousada-praia-amanhecer-1280.avif 1280w, /assets/img/varanda-pousada-praia-amanhecer-1600.avif 1600w\" imagesizes=\"(min-width: 1240px) 1200px, 100vw\" fetchpriority=\"high\" />",
+  "schema": ["organizacao", "site", "servico-consultoria", "faq"]
+}
+-->
+<main id="conteudo">
+
+  <!-- ===================== HERO =====================
+       Banner em carrossel, como na v8: o que é, para quem, o que ganho, o que faço agora. -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="container">
+      <div class="hero-banner carrossel" data-carrossel data-duracao="12" role="region" aria-roledescription="carrossel" aria-label="Apresentação da Coral">
+        <div class="carrossel-trilho">
+          <article class="cena slide ativa" role="group" aria-roledescription="slide" aria-label="1 de 3">
+            <picture>
+            <source type="image/avif" srcset="/assets/img/varanda-pousada-praia-amanhecer-640.avif 640w, /assets/img/varanda-pousada-praia-amanhecer-960.avif 960w, /assets/img/varanda-pousada-praia-amanhecer-1280.avif 1280w, /assets/img/varanda-pousada-praia-amanhecer-1600.avif 1600w" sizes="(min-width: 1240px) 1200px, 100vw" />
+            <source type="image/webp" srcset="/assets/img/varanda-pousada-praia-amanhecer-640.webp 640w, /assets/img/varanda-pousada-praia-amanhecer-960.webp 960w, /assets/img/varanda-pousada-praia-amanhecer-1280.webp 1280w, /assets/img/varanda-pousada-praia-amanhecer-1600.webp 1600w" sizes="(min-width: 1240px) 1200px, 100vw" />
+            <img class="slide-fundo" src="/assets/img/varanda-pousada-praia-amanhecer-1280.jpg" alt="Varanda de pousada de frente para o mar ao amanhecer, com mesas de café da manhã postas" width="1600" height="900" fetchpriority="high" decoding="async" />
+          </picture>
+            <div class="slide-conteudo">
+              <h1 id="h1"><span class="slide-kicker">Consultoria hoteleira para pousadas e hotéis de pequeno porte</span> <span class="h1-frase">O comercial da sua hospedagem nas mãos de um <em>especialista</em>.</span></h1>
+              <p class="slide-sub">Preço da diária, Booking, Airbnb, campanhas e venda direta: um especialista da Coral cuida disso todos os dias, junto com você. Recepção, equipe e hóspedes continuam com quem conhece a casa: você.</p>
+              <div class="slide-acoes">
+                <a class="btn btn-agua" data-wa="hero" data-wa-msg="Olá! Vim pelo site da Coral e quero entender como funciona a consultoria para a minha hospedagem." href="https://wa.me/5581991351085"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg> Falar com a Coral</a>
+                <a class="btn btn-vidro" href="#especialista">Ver como funciona</a>
+              </div>
+              <ul class="slide-prova" aria-label="Condições">
+                <li>Diagnóstico sem custo</li>
+                <li>Sem contrato longo</li>
+                <li>Um especialista dedicado à sua hospedagem</li>
+              </ul>
+            </div>
+          </article>
+          <article class="cena slide" role="group" aria-roledescription="slide" aria-label="2 de 3">
+            <picture>
+            <source type="image/avif" srcset="/assets/img/hospedes-chegando-pousada-640.avif 640w, /assets/img/hospedes-chegando-pousada-960.avif 960w, /assets/img/hospedes-chegando-pousada-1280.avif 1280w, /assets/img/hospedes-chegando-pousada-1600.avif 1600w" sizes="(min-width: 1240px) 1200px, 100vw" />
+            <source type="image/webp" srcset="/assets/img/hospedes-chegando-pousada-640.webp 640w, /assets/img/hospedes-chegando-pousada-960.webp 960w, /assets/img/hospedes-chegando-pousada-1280.webp 1280w, /assets/img/hospedes-chegando-pousada-1600.webp 1600w" sizes="(min-width: 1240px) 1200px, 100vw" />
+            <img class="slide-fundo" src="/assets/img/hospedes-chegando-pousada-1280.jpg" alt="Casal chegando com malas à entrada de uma pousada cercada de plantas" width="1600" height="900" loading="lazy" decoding="async" />
+          </picture>
+            <div class="slide-conteudo">
+              <span class="slide-kicker">Onde o dinheiro escapa sem ninguém ver</span>
+              <h2>Feriado lotado com a diária de uma <em>terça-feira</em>.</h2>
+              <p class="slide-sub">Os quartos acabam cedo e parece ótimo, até você perceber que vendeu pelo preço de sempre. Some a isso o desconto em cima de desconto no Booking e o ex-hóspede que volta pela plataforma, pagando comissão, quando poderia reservar direto: a casa enche, e o dinheiro entra menor do que podia.</p>
+              <div class="slide-acoes">
+                <a class="btn btn-agua" href="#calculadora">Ver quanto dá para ganhar</a>
+                <a class="btn btn-vidro" href="#especialista">Ver o que o especialista faz</a>
+              </div>
+              <ul class="slide-prova" aria-label="O que muda">
+                <li>Preço que acompanha a procura</li>
+                <li>Menos desconto empilhado</li>
+                <li>Mais reserva direta, sem comissão</li>
+              </ul>
+            </div>
+          </article>
+          <article class="cena slide" role="group" aria-roledescription="slide" aria-label="3 de 3">
+            <picture>
+            <source type="image/avif" srcset="/assets/img/chaves-quartos-pousada-640.avif 640w, /assets/img/chaves-quartos-pousada-960.avif 960w, /assets/img/chaves-quartos-pousada-1280.avif 1280w, /assets/img/chaves-quartos-pousada-1600.avif 1600w" sizes="(min-width: 1240px) 1200px, 100vw" />
+            <source type="image/webp" srcset="/assets/img/chaves-quartos-pousada-640.webp 640w, /assets/img/chaves-quartos-pousada-960.webp 960w, /assets/img/chaves-quartos-pousada-1280.webp 1280w, /assets/img/chaves-quartos-pousada-1600.webp 1600w" sizes="(min-width: 1240px) 1200px, 100vw" />
+            <img class="slide-fundo" src="/assets/img/chaves-quartos-pousada-1280.jpg" alt="Chaves de quartos penduradas em ganchos na parede caiada de uma pousada" width="1600" height="900" loading="lazy" decoding="async" />
+          </picture>
+            <div class="slide-conteudo">
+              <span class="slide-kicker">Coral Tech · atendimento no WhatsApp</span>
+              <h2>23h. Chega um “quanto fica?”. A <em>Carol</em> responde na hora.</h2>
+              <p class="slide-sub">Com o preço e as vagas reais, a foto do quarto e o link para reservar direto, sem comissão. De manhã, a recepção encontra cada conversa registrada e organizada no painel.</p>
+              <div class="slide-acoes">
+                <a class="btn btn-agua" href="/coral-tech/">Ver a Carol atendendo</a>
+                <a class="btn btn-vidro" href="#diagnostico">Quero na minha hospedagem</a>
+              </div>
+              <ul class="slide-prova" aria-label="Em resumo">
+                <li>Atende 24 horas</li>
+                <li>Preço e vagas reais</li>
+                <li>Português, espanhol e inglês</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <div class="carrossel-controles">
+          <div class="pontos" role="group" aria-label="Escolher slide">
+            <button class="ponto" type="button" aria-label="Slide 1: o especialista" aria-current="true"></button>
+            <button class="ponto" type="button" aria-label="Slide 2: o feriado" aria-current="false"></button>
+            <button class="ponto" type="button" aria-label="Slide 3: a Carol" aria-current="false"></button>
+          </div>
+          <div class="carrossel-nav">
+            <span class="contador" aria-hidden="true">01 / 03</span>
+            <button class="icone-btn" type="button" data-pausa aria-label="Pausar troca automática"></button>
+            <button class="icone-btn" type="button" data-anterior aria-label="Slide anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="icone-btn" type="button" data-proximo aria-label="Próximo slide">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="progresso" aria-hidden="true"><span></span></div>
+        <p class="sr-only carrossel-vivo" aria-live="polite"></p>
+      </div>
+      <p class="prova-curta"><strong class="num">+60% de faturamento</strong> entre 2023 e 2025, somando as pousadas e hotéis independentes acompanhados pela Coral. <a href="#resultados">Ver como medimos</a>.</p>
+    </div>
+  </section>
+
+  <!-- ===================== MARCAS =====================
+       Confiança por associação: os canais e sistemas onde trabalhamos. Cada logo é um botão. -->
+  <section class="secao secao-marcas" id="canais" aria-labelledby="canais-h2">
+    <div class="container">
+      <div class="cabeca">
+        <span class="rotulo">Sem trocar de sistema</span>
+        <h2 id="canais-h2">Trabalhamos dentro dos canais e sistemas que você já usa.</h2>
+        <p class="lead">A recepção continua como está. Toque em uma marca para ver o que o especialista faz nela.</p>
+      </div>
+      <div class="marcas-grupos">
+        <div class="marcas-grupo">
+          <h3>Sites de reserva e operadoras</h3>
+          <ul class="marcas-lista">
+            <li><button class="marca-btn" type="button" style="--marca:#003580" aria-expanded="false" aria-controls="marca-detalhe" data-nome="Booking.com" data-tipo="Site de reserva" data-texto="Na extranet do Booking, ajustamos o preço por data, a estadia mínima e as promoções. Desligamos as que só empilham desconto, cuidamos das fotos e dos textos e acompanhamos a comissão de cada reserva."><img src="/assets/logos/booking.svg" alt="Booking.com" width="104" height="17" loading="lazy" /></button></li>
+            <li><button class="marca-btn" type="button" style="--marca:#FF385C" aria-expanded="false" aria-controls="marca-detalhe" data-nome="Airbnb" data-tipo="Site de reserva" data-texto="Calendário, preço por noite, mínimo de noites e regras de cancelamento alinhados com os outros canais, para o mesmo quarto não aparecer mais barato no Airbnb do que no seu site."><img src="/assets/logos/airbnb.svg" alt="Airbnb" width="90" height="28" loading="lazy" /></button></li>
+            <li><button class="marca-btn" type="button" style="--marca:#FDDB32" aria-expanded="false" aria-controls="marca-detalhe" data-nome="Expedia" data-tipo="Site de reserva" data-texto="Preço e disponibilidade conferidos junto com os demais canais, com atenção às promoções do programa e ao preço igual em todos os canais."><img src="/assets/logos/expedia.svg" alt="Expedia" width="104" height="21" loading="lazy" /></button></li>
+            <li><button class="marca-btn" type="button" style="--marca:#EF3346" aria-expanded="false" aria-controls="marca-detalhe" data-nome="Hotels.com" data-tipo="Site de reserva" data-texto="Faz parte do grupo Expedia: mesma conferência de preço, disponibilidade e promoções, sem deixar desconto escondido."><img src="/assets/logos/hotelscom.svg" alt="Hotels.com" width="104" height="19" loading="lazy" /></button></li>
+            <li><button class="marca-btn" type="button" style="--marca:#FFDE00" aria-expanded="false" aria-controls="marca-detalhe" data-nome="CVC" data-tipo="Operadora de turismo" data-texto="Tarifas de operadora acompanhadas à parte, para o acordo com a operadora não ocupar com desconto as datas que venderiam sozinhas."><img src="/assets/logos/cvc.svg" alt="CVC" width="56" height="28" loading="lazy" /></button></li>
+          </ul>
+        </div>
+        <div class="marcas-grupo">
+          <h3>Gestores de canais e motores de reserva</h3>
+          <ul class="marcas-lista">
+            <li><button class="marca-btn" type="button" style="--marca:#2D1A46" aria-expanded="false" aria-controls="marca-detalhe" data-nome="Omnibees" data-tipo="Gestor de canais e motor de reservas" data-texto="Preço e regras enviados para todos os canais de uma vez, e o motor de reservas do seu site configurado para vender direto, sem comissão."><img src="/assets/logos/omnibees.svg" alt="Omnibees" width="104" height="26" loading="lazy" /></button></li>
+            <li><button class="marca-btn" type="button" style="--marca:#0096F5" aria-expanded="false" aria-controls="marca-detalhe" data-nome="HSystem" data-tipo="Gestor de canais e motor de reservas" data-texto="Usamos o gestor de canais e o motor que você já tem para distribuir preço e restrições, sem trabalho duplicado na recepção."><img src="/assets/logos/hsystem.svg" alt="HSystem" width="101" height="28" loading="lazy" /></button></li>
+          </ul>
+          <h3 style="margin-top: var(--s5)">Sistemas de gestão e de preço</h3>
+          <ul class="marcas-lista">
+            <li><button class="marca-btn" type="button" style="--marca:#29415E" aria-expanded="false" aria-controls="marca-detalhe" data-nome="Hospedin" data-tipo="Sistema de gestão da hospedagem" data-texto="Reservas, ocupação e origem de cada hóspede lidas do seu sistema, para a decisão de preço partir do que realmente aconteceu."><img src="/assets/logos/hospedin.svg" alt="Hospedin" width="91" height="28" loading="lazy" /></button></li>
+            <li><button class="marca-btn" type="button" style="--marca:#2747C8" aria-expanded="false" aria-controls="marca-detalhe" data-nome="Silbeck" data-tipo="Sistema de gestão da hospedagem" data-texto="Acompanhamos reservas e ocupação no Silbeck para medir o ritmo de vendas e a diária média, sem pedir planilha para a recepção."><img src="/assets/logos/silbeck.png" alt="Silbeck" width="51" height="28" loading="lazy" /></button></li>
+            <li><button class="marca-btn" type="button" style="--marca:#0A9A1A" aria-expanded="false" aria-controls="marca-detalhe" data-nome="HotelFlow" data-tipo="Sistema de gestão da hospedagem" data-texto="Dados de reservas e hóspedes do HotelFlow usados na leitura diária e na lista de ex-hóspedes para campanhas."><img src="/assets/logos/hotelflow.png" alt="HotelFlow" width="104" height="15" loading="lazy" /></button></li>
+            <li><button class="marca-btn" type="button" style="--marca:#0038F5" aria-expanded="false" aria-controls="marca-detalhe" data-nome="Climber" data-tipo="Ferramenta de sugestão de preço" data-texto="Se você já usa o Climber, aproveitamos as sugestões dele. O especialista decide o que faz sentido no feriado, no evento da cidade e na baixa temporada."><img src="/assets/logos/climber.png" alt="Climber" width="104" height="28" loading="lazy" /></button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="marca-detalhe" id="marca-detalhe" role="region" aria-live="polite" aria-label="O que fazemos neste canal" hidden>
+        <span class="rotulo" data-tipo></span>
+        <h3></h3>
+        <p data-texto></p>
+      </div>
+      <p class="nota marcas-aviso">As marcas pertencem aos seus donos e aparecem para indicar os canais e sistemas com que trabalhamos no dia a dia. Não indicam parceria oficial nem recomendação dessas empresas.</p>
+    </div>
+  </section>
+
+  <!-- ===================== O ESPECIALISTA =====================
+       Rotina concreta: o que olha, com que frequência, o que decide e executa. -->
+  <section class="secao" id="especialista" aria-labelledby="especialista-h2">
+    <div class="container">
+      <div class="cabeca reveal">
+        <span class="rotulo">O que muda com a Coral</span>
+        <h2 id="especialista-h2">Um especialista cuidando das vendas da sua hospedagem todos os dias.</h2>
+        <p class="lead">Não é uma central de atendimento e não é um relatório no fim do mês. É uma pessoa do time da Coral que conhece a sua operação e responde por ela junto com você.</p>
+      </div>
+      <div class="rotina reveal">
+        <div class="rotina-item">
+          <span class="rotina-quando">Todo dia</span>
+          <h3>Olha os números e ajusta o preço</h3>
+          <ul>
+            <li>Confere as reservas que entraram e de onde vieram.</li>
+            <li>Compara o seu preço com o das hospedagens parecidas da região.</li>
+            <li>Ajusta diária, mínimo de noites e promoções no Booking, no Airbnb e no seu site.</li>
+          </ul>
+        </div>
+        <div class="rotina-item">
+          <span class="rotina-quando">Ao longo do mês</span>
+          <h3>Prepara as datas e cria campanhas</h3>
+          <ul>
+            <li>Prepara feriados e eventos com antecedência, antes de os quartos acabarem.</li>
+            <li>Cria campanhas para encher os dias fracos sem queimar o preço.</li>
+            <li>Chama de volta quem já se hospedou com você, pelo canal direto.</li>
+          </ul>
+        </div>
+        <div class="rotina-item">
+          <span class="rotina-quando">Nas reuniões com você</span>
+          <h3>Mostra o resultado e alinha o rumo</h3>
+          <ul>
+            <li>Reuniões frequentes de alinhamento e de apresentação de resultados.</li>
+            <li>O que vendeu, o que mudou de preço e por quê.</li>
+            <li>O que vem pela frente e o que precisa da sua aprovação.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="controle reveal">Você não perde o controle: nenhuma regra da casa muda sem a sua aprovação, e cada ajuste fica registrado para você ver.</p>
+      <div class="aviso-carol reveal">
+        <p><strong>E o WhatsApp que fica sem resposta à noite?</strong> Para isso existe a Carol, da Coral Tech: atende 24 horas e leva o hóspede até a reserva.</p>
+        <a class="link-seta" href="/coral-tech/">Conheça a Carol</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MÉTODO + CORAL INTELLIGENCE =====================
+       Profundidade sem jargão: dados → leitura → decisão → execução → conferência. -->
+  <section class="secao secao-escura" id="metodo" aria-labelledby="metodo-h2">
+    <div class="container">
+      <div class="cabeca reveal">
+        <span class="rotulo">Como a decisão é tomada</span>
+        <h2 id="metodo-h2">Preço decidido com o número na mesa, não no achismo.</h2>
+        <p class="lead">Por trás do especialista está o Coral Intelligence, o painel interno em que juntamos reservas, preços, canais e concorrentes. Ele não substitui ninguém: organiza o número para o especialista decidir melhor.</p>
+      </div>
+      <ol class="fluxo reveal" aria-label="Etapas da decisão">
+        <li><strong>Dados</strong><span>Reservas, canais e preços do seu sistema e das plataformas.</span></li>
+        <li><strong>Leitura</strong><span>O que está vendendo, em que ritmo, a que preço e contra quem.</span></li>
+        <li><strong>Decisão</strong><span>Preço, regras e ações. As mudanças grandes passam por você.</span></li>
+        <li><strong>Execução</strong><span>O ajuste é feito nos canais pela própria Coral.</span></li>
+        <li><strong>Conferência</strong><span>No dia seguinte, o número mostra se funcionou. Se não, corrige.</span></li>
+      </ol>
+
+      <div class="painel reveal">
+        <div class="painel-topo">
+          <strong>Coral Intelligence · leitura diária</strong>
+          <span class="painel-hotel"><i aria-hidden="true"></i>Hospedagem acompanhada · atualizado hoje às 07:40</span>
+        </div>
+        <div class="abas" role="tablist" aria-label="Telas do painel" data-abas data-evento="painel_aba">
+          <button class="aba" role="tab" id="aba-evolucao" aria-controls="tela-evolucao" aria-selected="true" tabindex="0" type="button">Evolução</button>
+          <button class="aba" role="tab" id="aba-ritmo" aria-controls="tela-ritmo" aria-selected="false" tabindex="-1" type="button">Ritmo de reservas</button>
+          <button class="aba" role="tab" id="aba-canais" aria-controls="tela-canais" aria-selected="false" tabindex="-1" type="button">Canais e comissão</button>
+          <button class="aba" role="tab" id="aba-concorrencia" aria-controls="tela-concorrencia" aria-selected="false" tabindex="-1" type="button">Concorrência</button>
+        </div>
+
+        <!-- Evolução: somente indicadores aprovados (agregados 2023–2025) -->
+        <div class="aba-painel" role="tabpanel" id="tela-evolucao" aria-labelledby="aba-evolucao" tabindex="0">
+          <div class="kpis">
+            <div class="kpi"><small>Faturamento</small><b>+60%</b><span class="delta">2023 → 2025</span></div>
+            <div class="kpi"><small>Reservas diretas</small><b>+45%</b><span class="delta">2023 → 2025</span></div>
+            <div class="kpi"><small>Diária média</small><b>+20%</b><span class="delta">2023 → 2025</span></div>
+            <div class="kpi"><small>Base</small><b style="font-size:1rem;line-height:1.3">Hospedagens acompanhadas</b><span class="delta" style="color:var(--pedra)">crescimento acumulado</span></div>
+          </div>
+          <div class="grafico-caixa">
+            <h3>Evolução ano a ano · base 2023 = 100</h3>
+            <p class="sub">Conjunto de pousadas e hotéis independentes acompanhados pela Coral. 2024 estimado entre os dois anos medidos.</p>
+            <div class="barras-ano">
+              <figure>
+                <figcaption>Faturamento</figcaption>
+                <div class="colunas" role="img" aria-label="Faturamento: 100 em 2023, 128 em 2024 e 160 em 2025.">
+                  <div class="coluna"><b>100</b><i style="height:62%"></i></div>
+                  <div class="coluna"><b>128</b><i style="height:80%"></i></div>
+                  <div class="coluna atual"><b>160</b><i style="height:100%"></i></div>
+                </div>
+                <div class="colunas-rotulos" aria-hidden="true"><span>2023</span><span>2024</span><span>2025</span></div>
+              </figure>
+              <figure>
+                <figcaption>Reservas diretas</figcaption>
+                <div class="colunas" role="img" aria-label="Reservas diretas: 100 em 2023, 121 em 2024 e 145 em 2025.">
+                  <div class="coluna"><b>100</b><i style="height:62%"></i></div>
+                  <div class="coluna"><b>121</b><i style="height:76%"></i></div>
+                  <div class="coluna atual"><b>145</b><i style="height:91%"></i></div>
+                </div>
+                <div class="colunas-rotulos" aria-hidden="true"><span>2023</span><span>2024</span><span>2025</span></div>
+              </figure>
+              <figure>
+                <figcaption>Diária média</figcaption>
+                <div class="colunas" role="img" aria-label="Diária média: 100 em 2023, 109 em 2024 e 120 em 2025.">
+                  <div class="coluna"><b>100</b><i style="height:62%"></i></div>
+                  <div class="coluna"><b>109</b><i style="height:68%"></i></div>
+                  <div class="coluna atual"><b>120</b><i style="height:75%"></i></div>
+                </div>
+                <div class="colunas-rotulos" aria-hidden="true"><span>2023</span><span>2024</span><span>2025</span></div>
+              </figure>
+            </div>
+            <p class="leitura"><b>Leitura</b><span>O faturamento cresceu mais que a diária média: além de cobrar melhor, as hospedagens venderam mais, e com mais reservas chegando direto, sem comissão.</span></p>
+          </div>
+        </div>
+
+        <!-- Ritmo de reservas: simulação de leitura de feriado -->
+        <div class="aba-painel" role="tabpanel" id="tela-ritmo" aria-labelledby="aba-ritmo" tabindex="0" hidden>
+          <div class="kpis">
+            <div class="kpi"><small>Vendido a 30 dias</small><b>58%</b><span class="delta">+20 pts vs ano passado</span></div>
+            <div class="kpi"><small>Quartos livres</small><b>6 de 14</b><span class="delta alerta">acabam antes da hora</span></div>
+            <div class="kpi"><small>Diária do feriado</small><b>R$ 540</b><span class="delta">+R$ 60 vs ano passado</span></div>
+            <div class="kpi"><small>Mínimo de noites</small><b>3</b><span class="delta" style="color:var(--pedra)">mantido</span></div>
+          </div>
+          <div class="grafico-caixa">
+            <h3>Carnaval · ocupação vendida conforme a data se aproxima</h3>
+            <p class="sub">Dias antes da chegada × percentual dos quartos já vendidos. No mercado: <em>pickup</em> e <em>pace</em>.</p>
+            <div class="grafico-rolagem" tabindex="0" aria-label="Gráfico de ritmo de reservas, role para os lados no celular"><svg class="linhas-svg" viewBox="0 0 600 220" role="img" aria-label="Este ano, 58% vendido a 30 dias do feriado, contra 38% no mesmo ponto do ano passado.">
+              <g stroke="#E1E8EB" stroke-width="1">
+                <line x1="40" y1="20" x2="590" y2="20"/><line x1="40" y1="70" x2="590" y2="70"/><line x1="40" y1="120" x2="590" y2="120"/><line x1="40" y1="170" x2="590" y2="170"/>
+              </g>
+              <g font-size="11" fill="#4A5968" font-family="Instrument Sans, sans-serif">
+                <text x="4" y="24">100%</text><text x="10" y="74">66%</text><text x="10" y="124">33%</text><text x="18" y="174">0%</text>
+                <text x="40" y="196">60 dias</text><text x="150" y="196">45</text><text x="260" y="196">30</text><text x="370" y="196">15</text><text x="470" y="196">7</text><text x="560" y="196">chegada</text>
+              </g>
+              <line x1="40" y1="35" x2="590" y2="35" stroke="#2AA3BA" stroke-width="2" stroke-dasharray="6 5"/>
+              <text x="470" y="30" font-size="11" fill="#0A5191" font-family="Instrument Sans, sans-serif">meta: 90%</text>
+              <polyline fill="none" stroke="#A9B8C0" stroke-width="3" points="45,155 155,137 265,113 375,83 475,59 585,41"/>
+              <polyline fill="none" stroke="#0A5191" stroke-width="3" points="45,143 155,110 265,83"/>
+              <circle cx="265" cy="83" r="5" fill="#0A5191"/>
+              <text x="276" y="78" font-size="12" font-weight="600" fill="#0C2747" font-family="Instrument Sans, sans-serif">hoje · 58%</text>
+            </svg></div>
+            <div class="legenda"><span><i></i>Este ano</span><span><i class="ly"></i>Ano passado</span><span><i class="meta"></i>Meta</span></div>
+            <p class="leitura"><b>Decisão</b><span>O feriado vende 20 pontos mais rápido que no ano passado. Em vez de lotar cedo pela diária de sempre, ela sobe em degraus: R$ 540 agora, R$ 590 quando restarem 4 quartos, R$ 640 nos 2 últimos.</span></p>
+          </div>
+        </div>
+
+        <!-- Canais e comissão: simulação -->
+        <div class="aba-painel" role="tabpanel" id="tela-canais" aria-labelledby="aba-canais" tabindex="0" hidden>
+          <div class="kpis">
+            <div class="kpi"><small>Receita do mês</small><b>R$ 68 mil</b><span class="delta">+14% vs ano passado</span></div>
+            <div class="kpi"><small>Comissão paga</small><b>R$ 7,2 mil</b><span class="delta alerta">10,6% da receita</span></div>
+            <div class="kpi"><small>Venda direta</small><b>34%</b><span class="delta">+9 pts vs ano passado</span></div>
+            <div class="kpi"><small>Diária média</small><b>R$ 412</b><span class="delta">+6% vs ano passado</span></div>
+          </div>
+          <div class="grafico-caixa">
+            <h3>Receita do mês por canal</h3>
+            <p class="sub">Quanto entrou por cada canal e quanto ficou com a plataforma.</p>
+            <div class="canais">
+              <div class="canal"><span>Booking.com</span><span class="trilho"><i style="width:46%"></i></span><b>R$ 31.280</b></div>
+              <div class="canal direto"><span>Direto (site e WhatsApp)</span><span class="trilho"><i style="width:34%"></i></span><b>R$ 23.120</b></div>
+              <div class="canal"><span>Airbnb</span><span class="trilho"><i style="width:12%"></i></span><b>R$ 8.160</b></div>
+              <div class="canal"><span>Expedia</span><span class="trilho"><i style="width:8%"></i></span><b>R$ 5.440</b></div>
+            </div>
+            <p class="leitura"><b>Decisão</b><span>Cada 10 pontos de venda que passam do Booking para o direto deixam cerca de R$ 1.090 a mais no caixa por mês. Ação: condição de ex-hóspede no WhatsApp e no site, com o mesmo preço publicado em todos os canais.</span></p>
+          </div>
+        </div>
+
+        <!-- Concorrência: simulação -->
+        <div class="aba-painel" role="tabpanel" id="tela-concorrencia" aria-labelledby="aba-concorrencia" tabindex="0" hidden>
+          <div class="grafico-caixa" style="margin-top:0">
+            <h3>Sábado de Carnaval · suíte de casal com café</h3>
+            <p class="sub">Hospedagens parecidas com a sua na mesma região. No mercado: <em>comp set</em>.</p>
+            <div class="tabela-rolagem">
+              <table class="tabela">
+                <thead><tr><th scope="col">Hospedagem</th><th scope="col">Diária</th><th scope="col">Nota</th><th scope="col">Ainda vende?</th></tr></thead>
+                <tbody>
+                  <tr><td>Concorrente A</td><td>R$ 610</td><td>9,1</td><td>Sim</td></tr>
+                  <tr><td>Concorrente B</td><td>R$ 560</td><td>8,8</td><td>Sim</td></tr>
+                  <tr><td>Concorrente C</td><td>R$ 690</td><td>9,3</td><td>Últimos quartos</td></tr>
+                  <tr><td>Concorrente D</td><td>R$ 520</td><td>8,5</td><td>Sim</td></tr>
+                  <tr><td>Concorrente E</td><td>R$ 640</td><td>9,0</td><td>Esgotado</td></tr>
+                  <tr class="sua"><td>Sua hospedagem</td><td>R$ 540</td><td>9,2</td><td>6 quartos</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="leitura"><b>Decisão</b><span>Nota acima da média da região e diária R$ 64 abaixo dela. Há espaço para subir sem perder competitividade: R$ 590 no sábado, com nova conferência em dois dias.</span></p>
+          </div>
+        </div>
+
+        <p class="painel-rodape">Uma forma de ler os números: é assim que o especialista acompanha a sua hospedagem.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CALCULADORA =====================
+       Mostra o ganho possível com os canais que a hospedagem já usa. Conta feita no navegador, nada é enviado. -->
+  <section class="secao secao-branca" id="calculadora" aria-labelledby="calc-h2">
+    <div class="container">
+      <div class="cabeca reveal">
+        <span class="rotulo">Faça a conta</span>
+        <h2 id="calc-h2">Quanto a sua hospedagem pode vender a mais, com os canais que já tem?</h2>
+        <p class="lead">Ajuste os números da sua operação e veja onde está o ganho: diária bem cobrada, dias fracos ocupados e mais reservas chegando direto. A conta é feita aqui no seu navegador e nada é enviado.</p>
+      </div>
+      <div class="calc">
+        <form class="calc-entradas" id="calculadora-form" onsubmit="return false" aria-label="Dados da sua hospedagem">
+          <div>
+            <div class="faixa-topo"><label for="c-quartos">Quantos quartos tem a hospedagem?</label><output for="c-quartos">14 quartos</output></div>
+            <input type="range" id="c-quartos" min="4" max="60" step="1" value="14" />
+          </div>
+          <div>
+            <div class="faixa-topo"><label for="c-diaria">Qual a diária média hoje?</label><output for="c-diaria">R$ 420</output></div>
+            <input type="range" id="c-diaria" min="150" max="1500" step="10" value="420" />
+          </div>
+          <div>
+            <div class="faixa-topo"><label for="c-ocupacao">Ocupação média no ano</label><output for="c-ocupacao">55%</output></div>
+            <input type="range" id="c-ocupacao" min="20" max="90" step="1" value="55" />
+          </div>
+          <div>
+            <div class="faixa-topo"><label for="c-ota">Quanto vende por Booking, Airbnb e afins?</label><output for="c-ota">60% das vendas</output></div>
+            <input type="range" id="c-ota" min="10" max="95" step="5" value="60" />
+          </div>
+          <div>
+            <div class="faixa-topo"><label for="c-comissao">Comissão média das plataformas</label><output for="c-comissao">16%</output></div>
+            <input type="range" id="c-comissao" min="10" max="25" step="1" value="16" />
+          </div>
+          <p class="calc-premissas">Como a conta é feita: receita = quartos × 365 × ocupação × diária. Para o potencial, consideramos a diária média 5% maior com os dias de maior procura bem cobrados, 3 pontos a mais de ocupação com campanhas nos dias fracos e 15% das reservas de plataforma vindo direto, sem comissão. Booking, Airbnb e os demais canais continuam vendendo. É uma estimativa para orientar a conversa, não promessa de resultado.</p>
+        </form>
+        <div class="calc-saida" aria-live="polite">
+          <div>
+            <span class="rotulo">Potencial a mais por ano</span>
+            <p class="calc-grande" id="r-total">R$ 0</p>
+            <p class="nota" style="margin-top:var(--s2)">Sobre uma receita estimada hoje de <b id="r-receita" class="num">R$ 0</b> por ano.</p>
+          </div>
+          <div class="calc-linhas">
+            <div class="calc-linha"><span>Diária mais bem cobrada nos dias de procura</span><b id="r-diaria">+ R$ 0</b></div>
+            <div class="calc-linha"><span>Dias fracos ocupados com campanhas</span><b id="r-ocupacao">+ R$ 0</b></div>
+            <div class="calc-linha"><span>Mais reservas diretas, sem comissão</span><b id="r-direta">+ R$ 0</b></div>
+          </div>
+          <a class="btn btn-agua" id="calc-whats" data-wa="calculadora" href="https://wa.me/5581991351085">Levar essa conta para o diagnóstico</a>
+          <p class="nota">O plano da Coral é feito sobre os números reais da sua hospedagem, não sobre esta estimativa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RESULTADOS ===================== -->
+  <section class="secao" id="resultados" aria-labelledby="resultados-h2">
+    <div class="container">
+      <div class="cabeca reveal">
+        <span class="rotulo">Resultados 2023–2025</span>
+        <h2 id="resultados-h2">O que mudou nas hospedagens que acompanhamos.</h2>
+      </div>
+      <div class="resultados reveal">
+        <div class="resultado">
+          <p class="resultado-num">+60%</p>
+          <h3>Faturamento</h3>
+          <p>Diária ajustada à procura de cada data, não ao calendário do ano anterior.</p>
+          <p class="base">Crescimento acumulado de 2023 a 2025.</p>
+        </div>
+        <div class="resultado">
+          <p class="resultado-num">+45%</p>
+          <h3>Reservas diretas</h3>
+          <p>Mais vendas fechadas pelo WhatsApp e pelo site da hospedagem, com menos comissão saindo do caixa.</p>
+          <p class="base">Crescimento acumulado de 2023 a 2025.</p>
+        </div>
+        <div class="resultado">
+          <p class="resultado-num">+20%</p>
+          <h3>Diária média</h3>
+          <p>Cobrando o que o quarto vale nos dias certos, sem viciar o hóspede em desconto.</p>
+          <p class="base">Crescimento acumulado de 2023 a 2025.</p>
+        </div>
+      </div>
+      <p class="metodo-nota nota reveal"><b>Como medimos.</b> Indicadores de crescimento acumulado entre 2023 e 2025, no conjunto de pousadas e hotéis independentes acompanhados pela Coral no período. Resultados variam conforme localização, operação e estágio do negócio.</p>
+    </div>
+  </section>
+
+  <!-- ===================== PROCESSO =====================
+       Única sequência numerada da página. -->
+  <section class="secao" id="como-comeca" aria-labelledby="processo-h2">
+    <div class="container">
+      <div class="cabeca reveal">
+        <span class="rotulo">Como começa</span>
+        <h2 id="processo-h2">Do primeiro contato ao especialista cuidando das suas vendas.</h2>
+      </div>
+      <ol class="linha-tempo reveal">
+        <li><h3>Diagnóstico sem custo</h3><p>Uma conversa sobre a sua hospedagem e uma olhada em preços, canais e atendimento. Você sai sabendo onde está o dinheiro parado, contratando ou não.</p></li>
+        <li><h3>Plano</h3><p>O que mexer primeiro, em ordem de impacto. Em uma página, não em oitenta.</p></li>
+        <li><h3>Implantação</h3><p>Acessos aos canais, ajustes de preço e regras, primeiras campanhas e a rotina com o seu especialista. Sem trocar de sistema.</p></li>
+        <li><h3>Acompanhamento</h3><p>Análise diária, ajustes contínuos e reuniões frequentes de alinhamento e de resultado.</p></li>
+      </ol>
+      <p class="nota prazo-nota reveal">Os primeiros ajustes costumam acontecer já na primeira semana. O ritmo do resultado depende da época do ano e do ponto de partida, e é acompanhado com você nas reuniões.</p>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ (base do FAQPage) ===================== -->
+  <section class="secao secao-branca" id="perguntas" aria-labelledby="faq-h2">
+    <div class="container">
+      <div class="cabeca">
+        <span class="rotulo">Perguntas frequentes</span>
+        <h2 id="faq-h2">O que os donos perguntam antes de começar.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Vou falar com uma central ou com uma pessoa?</summary>
+          <div class="resposta"><p>Com uma pessoa. Sua hospedagem tem um especialista da Coral responsável por ela, que conhece seus quartos, seus canais e sua temporada. Por trás dele há um time e o Coral Intelligence, mas quem fala com você é sempre o mesmo especialista.</p></div>
+        </details>
+        <details>
+          <summary>Preciso trocar de sistema ou parar a recepção?</summary>
+          <div class="resposta"><p>Não. Trabalhamos dentro do Booking, do Airbnb e do sistema que você já usa. A recepção continua como está; o que muda é quem cuida do preço e dos canais.</p></div>
+        </details>
+        <details>
+          <summary>Quanto tempo eu vou precisar dedicar?</summary>
+          <div class="resposta"><p>Pouco. O trabalho do dia a dia fica com a gente. Você participa das reuniões de alinhamento e aprova as mudanças que mexem nas regras da casa.</p></div>
+        </details>
+        <details>
+          <summary>Consultoria não é cara e só entrega relatório?</summary>
+          <div class="resposta"><p>Não entregamos relatório para você aplicar. O especialista faz os ajustes nos canais e mostra o resultado nas reuniões. O valor depende do tamanho da hospedagem e é apresentado depois do diagnóstico, que não tem custo.</p></div>
+        </details>
+        <details>
+          <summary>O que é revenue management e serve para pousada pequena?</summary>
+          <div class="resposta"><p>Revenue management, ou gestão de receita, é vender cada diária pelo preço certo, no canal certo e para o hóspede certo. As grandes redes têm equipes inteiras para isso. Na Coral, um especialista faz esse trabalho para a sua pousada ou hotel, no tamanho da sua operação e em português claro.</p></div>
+        </details>
+        <details>
+          <summary>Tem contrato longo ou fidelidade?</summary>
+          <div class="resposta"><p>Não. Trabalhamos sem contrato longo: fica quem está vendo resultado.</p></div>
+        </details>
+        <details>
+          <summary>Em quanto tempo eu vejo diferença?</summary>
+          <div class="resposta"><p>Os primeiros ajustes costumam acontecer já na primeira semana. O ritmo do resultado depende da época do ano e do ponto de partida, e é acompanhado com você nas reuniões.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DIAGNÓSTICO (CTA final) =====================
+       WhatsApp é o CTA principal; formulário é o secundário. -->
+  <section class="secao secao-escura" id="diagnostico" aria-labelledby="diag-h2">
+    <div class="container diagnostico-grade">
+      <div>
+        <span class="rotulo">Diagnóstico sem custo</span>
+        <h2 id="diag-h2">Descubra onde a sua hospedagem está deixando dinheiro.</h2>
+        <ul class="depois" aria-label="O que acontece depois">
+          <li><b>Agora</b><span>Você chama no WhatsApp ou manda os dados pelo formulário.</span></li>
+          <li><b>Em seguida</b><span>Um especialista da Coral entra em contato o mais breve possível.</span></li>
+          <li><b>Na conversa</b><span>Vocês olham juntos preço, canais e atendimento, e você recebe o diagnóstico. Sem compromisso.</span></li>
+        </ul>
+        <div class="diagnostico-wa">
+          <a class="btn btn-agua" data-wa="diagnostico" data-wa-msg="Olá! Quero pedir o diagnóstico sem custo da minha hospedagem." href="https://wa.me/5581991351085">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+            Pedir o diagnóstico no WhatsApp
+          </a>
+          <p class="nota">Sem contrato longo. Sem custo para o diagnóstico.</p>
+        </div>
+      </div>
+      {{formulario:consultoria}}
+    </div>
+  </section>
+</main>

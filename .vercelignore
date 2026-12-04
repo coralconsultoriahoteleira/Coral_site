@@ -1,3 +1,5 @@
 # Arquivos internos: ficam na pasta do site, mas não vão para o site publicado
 CLAUDE.md
 _interno/
+_src/
+README.md

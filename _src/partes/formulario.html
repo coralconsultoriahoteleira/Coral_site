@@ -1,0 +1,57 @@
+<div class="form-cartao">
+  <h3 id="form-{{origem}}-titulo">Prefere mandar os dados por aqui?</h3>
+  <p>Seis campos. Com eles, a conversa já começa no ponto certo.</p>
+  <form data-lead="{{origem}}" novalidate aria-labelledby="form-{{origem}}-titulo">
+    <input type="hidden" name="interesse" value="{{origem}}" />
+    <div class="form-grade duas">
+      <div class="campo">
+        <label for="{{origem}}-nome">Seu nome</label>
+        <input id="{{origem}}-nome" name="nome" type="text" autocomplete="name" required data-msg-falta="Diga como podemos te chamar." />
+      </div>
+      <div class="campo">
+        <label for="{{origem}}-hospedagem">Nome da pousada ou hotel</label>
+        <input id="{{origem}}-hospedagem" name="hospedagem" type="text" autocomplete="organization" required data-msg-falta="Informe o nome da hospedagem." />
+      </div>
+      <div class="campo">
+        <label for="{{origem}}-whats">WhatsApp com DDD</label>
+        <input id="{{origem}}-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(81) 99999-9999" required data-msg-falta="Informe um WhatsApp para o especialista falar com você." />
+      </div>
+      <div class="campo">
+        <label for="{{origem}}-cidade">Cidade e estado</label>
+        <input id="{{origem}}-cidade" name="cidade" type="text" autocomplete="address-level2" placeholder="Ex.: Porto de Galinhas, PE" required data-msg-falta="Informe a cidade da hospedagem." />
+      </div>
+      <div class="campo">
+        <label for="{{origem}}-quartos">Quantos quartos?</label>
+        <select id="{{origem}}-quartos" name="quartos" required data-msg-falta="Escolha uma faixa de quartos.">
+          <option value="">Escolha</option>
+          <option value="ate-10">Até 10</option>
+          <option value="11-20">De 11 a 20</option>
+          <option value="21-40">De 21 a 40</option>
+          <option value="mais-40">Mais de 40</option>
+          <option value="abrindo">Ainda estou abrindo</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="{{origem}}-email">E-mail <span class="opcional">(opcional)</span></label>
+        <input id="{{origem}}-email" name="email" type="email" autocomplete="email" />
+      </div>
+    </div>
+    <fieldset class="campo" style="margin-top: var(--s5)">
+      <legend>O que mais pesa hoje? <span class="opcional">(opcional)</span></legend>
+      <div class="opcoes">
+        <label class="opcao"><input type="radio" name="dor" value="vazia-fora-feriado" /><span>Vazia fora dos feriados</span></label>
+        <label class="opcao"><input type="radio" name="dor" value="cheia-conta-nao-fecha" /><span>Cheia, mas a conta não fecha</span></label>
+        <label class="opcao"><input type="radio" name="dor" value="comissao" /><span>Comissão alta no Booking e no Airbnb</span></label>
+        <label class="opcao"><input type="radio" name="dor" value="whatsapp-noite" /><span>WhatsApp sem resposta à noite</span></label>
+        <label class="opcao"><input type="radio" name="dor" value="organizar-precos" /><span>Preciso organizar preços e canais</span></label>
+      </div>
+    </fieldset>
+    <label class="consentimento">
+      <input type="checkbox" name="consentimento" value="sim" />
+      <span>Autorizo a Coral a entrar em contato pelo WhatsApp e por e-mail sobre este pedido. Os dados não são usados para outro fim. <a href="/politica-de-privacidade/">Política de privacidade</a>.</span>
+    </label>
+    <button class="btn btn-primario" type="submit">{{botao}}</button>
+    <div class="form-aviso" hidden></div>
+    <p class="nota" style="margin-top: var(--s3)">Um especialista da Coral entra em contato o mais breve possível.</p>
+  </form>
+</div>

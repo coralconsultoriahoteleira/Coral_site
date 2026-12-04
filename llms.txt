@@ -1,0 +1,33 @@
+# Coral Consultoria Hoteleira
+
+> Consultoria hoteleira para pousadas e hotéis de pequeno porte em todo o Brasil, com atendimento remoto. Um especialista dedicado da Coral cuida do comercial da hospedagem todos os dias: preço da diária, Booking, Airbnb e demais canais, campanhas e venda direta. O dono continua cuidando da operação. A Coral também oferece a Carol, chatbot de WhatsApp com CRM para hospedagens.
+
+## Consultoria (revenue management para pousadas e hotéis)
+
+- Cada hospedagem tem um especialista responsável, com um time e o painel Coral Intelligence por trás. Não é central de atendimento.
+- Rotina: análise diária de reservas, preços e concorrência; ajuste de diária, mínimo de noites e promoções nos canais; preparação de feriados e eventos; campanhas para dias fracos; reuniões frequentes de alinhamento e apresentação de resultados.
+- Trabalha dentro dos canais e sistemas que a hospedagem já usa (Booking.com, Airbnb, Expedia, Hotels.com, CVC, Omnibees, HSystem, Hospedin, Silbeck, HotelFlow, Climber). Não exige trocar de sistema. As marcas indicam compatibilidade, não parceria oficial.
+- Nenhuma regra da casa muda sem aprovação do dono.
+- Diagnóstico sem custo e sem contrato longo. O valor é apresentado depois do diagnóstico.
+- Resultados agregados das pousadas e hotéis independentes acompanhados, crescimento acumulado de 2023 a 2025: +60% de faturamento, +45% de reservas diretas, +20% de diária média. Resultados variam conforme localização, operação e estágio do negócio.
+
+## Carol (Coral Tech)
+
+- Atende o WhatsApp da hospedagem 24 horas, em português, espanhol e inglês.
+- Consulta preço e vagas reais no sistema da hospedagem, envia foto do quarto e o link de reserva. O pagamento e a confirmação acontecem no motor de reservas da hospedagem.
+- Pedidos fora do padrão vão para o responsável antes da resposta. Se o hóspede pede uma pessoa, a conversa vai para a equipe.
+- Cada conversa vira registro no CRM e cartão no funil de vendas. Campanhas para ex-hóspedes só para quem autorizou, sempre com opção de sair.
+
+## Páginas
+
+- [Consultoria hoteleira para pousadas e hotéis](https://www.consultoriacoral.com.br/): o especialista, o método, a calculadora de potencial e os resultados.
+- [Carol, chatbot de WhatsApp para pousadas e hotéis](https://www.consultoriacoral.com.br/coral-tech/): demonstração das conversas, limites, CRM e campanhas.
+- [Contato e diagnóstico sem custo](https://www.consultoriacoral.com.br/contato/)
+- [Política de privacidade](https://www.consultoriacoral.com.br/politica-de-privacidade/)
+
+## Contato
+
+- WhatsApp: +55 81 99135-1085 (https://wa.me/5581991351085)
+- E-mail: Coral.consultoriahoteleira@gmail.com
+- Instagram: https://www.instagram.com/consultoriacoral/
+- LinkedIn: https://www.linkedin.com/company/coral-consultoria-hoteleira/

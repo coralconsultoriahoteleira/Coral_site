@@ -1,0 +1,240 @@
+<!--META
+{
+  "saida": "coral-tech/index.html",
+  "caminho": "/coral-tech/",
+  "chave": "tech",
+  "titulo": "Chatbot de WhatsApp para Pousadas e Hotéis | Carol, da Coral",
+  "descricao": "A Carol atende o WhatsApp da sua pousada ou hotel 24h, em português, espanhol e inglês, com preço e vagas reais, foto do quarto e link de reserva.",
+  "og": "/assets/img/og-coral-tech.jpg",
+  "og_alt": "O hóspede pergunta às 23h. A Carol responde na hora. Chatbot de WhatsApp da Coral Tech para pousadas e hotéis.",
+  "wa_topo": "Olá! Vim pelo site da Coral e quero ver a Carol atendendo o WhatsApp da minha hospedagem.",
+  "migalhas": [["Início", "/"], ["Coral Tech", "/coral-tech/"]],
+  "css": ["/assets/css/tech.css"],
+  "js": ["/assets/js/tech.js"],
+  "schema": ["organizacao", "site", "servico-tech", "faq"]
+}
+-->
+<main id="conteudo">
+
+  <!-- ===================== HERO TECH ===================== -->
+  <section class="secao-escura tech-hero" aria-labelledby="h1">
+    <div class="container">
+      {{migalhas}}
+      <div class="hero-grade">
+        <div>
+          <h1 id="h1">
+            <span class="h1-kicker">Coral Tech · chatbot de WhatsApp e CRM para pousadas e hotéis</span>
+            <span class="h1-frase">O hóspede pergunta às 23h. A Carol responde na hora, e a reserva vem direto.</span>
+          </h1>
+          <p class="lead" style="margin-top:var(--s5)">A Carol atende o WhatsApp da sua hospedagem 24 horas, em português, espanhol e inglês. Consulta preço e vagas reais no seu sistema, manda a foto do quarto e envia o link de reserva, sem menu de robô e sem deixar o hóspede esperando até de manhã.</p>
+          <div class="acoes" style="margin-top:var(--s6)">
+            <a class="btn btn-agua" data-wa="tech-hero" data-wa-msg="Olá! Vim pelo site da Coral e quero ver a Carol atendendo o WhatsApp da minha hospedagem." href="https://wa.me/5581991351085">Ver a Carol na minha hospedagem</a>
+            <a class="link-seta" href="#conversa">Assistir a uma conversa</a>
+          </div>
+          <ul class="garantias" aria-label="Em resumo">
+            <li>Responde em segundos, 24 horas</li>
+            <li>Preço e vagas do seu sistema</li>
+            <li>Exceção sempre passa por gente</li>
+          </ul>
+          <p class="anagrama">Carol é <b>CORAL</b> com duas letras trocadas. O hóspede conversa com a sua hospedagem; a Carol trabalha por trás.</p>
+        </div>
+        <div class="amostra" aria-hidden="true">
+          <div class="bolha">Boa noite! Quanto fica o fim de semana de 12 a 14 de dezembro, para dois?<span class="hora">23:04</span></div>
+          <div class="bolha sai">Boa noite! Para essas datas a <strong>Suíte Vista Mar</strong> está disponível por <strong>R$ 790 a diária</strong>, com café da manhã.<span class="hora">23:04</span></div>
+          <div class="bolha sai"><div class="foto"><img src="/assets/img/suite-pousada-vista-jardim-480.jpg" alt="" width="480" height="322" loading="lazy" decoding="async" /><span>Suíte Vista Mar · varanda privativa</span></div>Essa é a suíte, com a varanda de frente para o mar.<span class="hora">23:04</span></div>
+          <div class="bolha sai">Aqui está o link da reserva, já com as datas e a suíte.<span class="cartao-link"><span><b>Reserva · Suíte Vista Mar</b><span>12 a 14 dez · Pix ou cartão</span></span><em>Abrir</em></span><span class="hora">23:05</span></div>
+          <p class="amostra-rotulo">Resposta no mesmo minuto, às 23h.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DEMONSTRAÇÃO =====================
+       4 cenários com o painel da recepção sincronizado. Respeita prefers-reduced-motion. -->
+  <section class="secao" id="conversa" aria-labelledby="conversa-h2">
+    <div class="container">
+      <div class="cabeca">
+        <span class="rotulo">Veja a Carol atendendo</span>
+        <h2 id="conversa-h2">Quatro conversas que chegam toda semana.</h2>
+        <p class="lead">Escolha uma situação. À esquerda, o que o hóspede vê. À direita, o que a recepção vê no painel, ao mesmo tempo.</p>
+      </div>
+      <div class="cenarios" role="group" aria-label="Escolher situação">
+        <button class="cenario" type="button" aria-pressed="true" data-cenario="0">23h · comparou com o Booking</button>
+        <button class="cenario" type="button" aria-pressed="false" data-cenario="1">Hóspede argentino</button>
+        <button class="cenario" type="button" aria-pressed="false" data-cenario="2">Pedido especial</button>
+        <button class="cenario" type="button" aria-pressed="false" data-cenario="3">Depois da estadia</button>
+      </div>
+      <div class="estudio">
+        <div class="whats">
+          <div class="whats-topo">
+            <div class="whats-id">
+              <span class="whats-av"><img src="/assets/img/coral-simbolo-white.png" alt="" width="26" height="25" /></span>
+              <div><strong>Sua hospedagem</strong><small class="online" id="whats-status">online</small></div>
+            </div>
+            <button class="repetir" type="button" id="repetir">Ver de novo</button>
+          </div>
+          <div class="whats-msgs" id="whats-msgs" role="log" aria-live="polite" aria-label="Conversa no WhatsApp"></div>
+          <div class="whats-pe" aria-hidden="true"><span>Mensagem</span></div>
+        </div>
+        <div class="recepcao" aria-label="Painel da recepção">
+          <div class="recepcao-topo">
+            <div><strong>Painel da recepção</strong><small>Preenchido enquanto a Carol conversa</small></div>
+            <span class="etiqueta" id="crm-status">Carol atendendo</span>
+          </div>
+          <div class="caixa">
+            <div class="caixa-titulo"><span>Estágio da venda</span><b id="crm-valor">—</b></div>
+            <ol class="funil" id="crm-funil" aria-label="Estágio da conversa"></ol>
+          </div>
+          <div class="caixa">
+            <div class="caixa-titulo"><span>Ficha do hóspede</span></div>
+            <div class="ficha">
+              <div><small>Hóspede</small><b id="crm-hospede">—</b></div>
+              <div><small>Período</small><b id="crm-periodo">—</b></div>
+              <div><small>Histórico</small><b id="crm-historico">—</b></div>
+              <div><small>Campanhas</small><b id="crm-campanhas">—</b></div>
+            </div>
+          </div>
+          <div class="caixa">
+            <div class="caixa-titulo"><span>Quando precisa de gente</span></div>
+            <p class="regra" id="crm-regra"></p>
+            <p style="margin-top:var(--s3)"><button class="assumir" type="button" aria-pressed="false" id="assumir">Assumir a conversa na recepção</button></p>
+          </div>
+          <div class="caixa">
+            <div class="caixa-titulo"><span>O que já foi feito</span></div>
+            <ul class="feitos" id="crm-feitos"></ul>
+          </div>
+        </div>
+      </div>
+      <p class="simulacao-nota">Simulação de atendimento. Nomes, datas e valores servem só para mostrar o funcionamento.</p>
+    </div>
+  </section>
+
+  <!-- ===================== LIMITES =====================
+       O que ela não faz e quando chama gente: gera confiança. -->
+  <section class="secao secao-escura" id="limites" aria-labelledby="limites-h2">
+    <div class="container">
+      <div class="cabeca">
+        <span class="rotulo">Os limites da Carol</span>
+        <h2 id="limites-h2">Quem responde é a Carol. Quem decide exceção é gente.</h2>
+        <p class="lead">Atendente digital boa é a que sabe a hora de parar. Estas regras valem para toda conversa.</p>
+      </div>
+      <ul class="limites">
+        <li><strong>Não inventa preço nem condição.</strong><p>Desconto, pacote e política vêm do seu sistema e das suas regras. Fora disso, ela não improvisa.</p></li>
+        <li><strong>Exceção vai para o responsável.</strong><p>Berço, saída mais tarde, pet, decoração: ela diz <q>Só um instante que vou verificar</q>, consulta o responsável e só responde com o que foi autorizado.</p></li>
+        <li><strong>Não confirma pagamento.</strong><p>Quem confirma a reserva é o sistema da hospedagem. A Carol só registra no CRM o que o sistema confirmou.</p></li>
+        <li><strong>Passa para uma pessoa quando pedem.</strong><p>Se o hóspede quer falar com alguém, a conversa vai para a equipe na hora.</p></li>
+        <li><strong>A recepção assume quando quiser.</strong><p>Um toque no painel e a conversa passa para a equipe, com todo o histórico na tela.</p></li>
+        <li><strong>Campanha só para quem autorizou.</strong><p>Toda mensagem tem a opção de sair. Quem sai não recebe mais nada.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== CRM E CAMPANHAS ===================== -->
+  <section class="secao" id="crm" aria-labelledby="crm-h2">
+    <div class="container">
+      <div class="cabeca">
+        <span class="rotulo">CRM e campanhas</span>
+        <h2 id="crm-h2">Cada conversa vira cliente. Cada cliente pode voltar, sem comissão.</h2>
+        <p class="lead">Em vez de contatos perdidos no celular da recepção, cada conversa vira histórico. E quem já se hospedou com você passa a ser a sua base de venda direta, com autorização.</p>
+      </div>
+      <div class="campanhas">
+        <div class="camp-lista" role="group" aria-label="Modelos de campanha">
+          <button class="camp-btn" type="button" aria-pressed="true" data-camp="0"><strong>Aniversariantes do mês</strong><span>A base filtrada pelo mês de aniversário, sem expor idade e sem quem pediu para sair.</span></button>
+          <button class="camp-btn" type="button" aria-pressed="false" data-camp="1"><strong>Quem veio nesta época no ano passado</strong><span>Convite para repetir a viagem no mesmo período, com condição de ex-hóspede.</span></button>
+          <button class="camp-btn" type="button" aria-pressed="false" data-camp="2"><strong>Orçamento que esfriou</strong><span>Retomada gentil quando abre vaga ou surge condição em dia mais tranquilo.</span></button>
+        </div>
+        <div class="camp-previa">
+          <div class="camp-cab">
+            <div class="linha"><span class="rotulo" style="margin:0" id="camp-rotulo">Modelo · Aniversariantes do mês</span><button class="repetir" style="color:var(--tinta);border-color:var(--linha)" type="button" id="camp-repetir">Ver de novo</button></div>
+            <h3 id="camp-titulo">A lista sai do CRM. O texto passa por você.</h3>
+            <p id="camp-sub">A Carol monta o filtro, você revisa e aprova a mensagem antes do envio.</p>
+            <div class="camp-dados">
+              <div><small>Público</small><b id="camp-publico">38 pessoas</b></div>
+              <div><small>Recebem</small><b id="camp-autorizaram">38 que autorizaram</b></div>
+              <div><small>Envio</small><b id="camp-envio">Após sua aprovação</b></div>
+            </div>
+          </div>
+          <div class="camp-whats" id="camp-whats" aria-live="polite" aria-label="Prévia da mensagem"></div>
+          <ul class="camp-regras">
+            <li>Só quem autorizou</li>
+            <li>Opção de sair em toda mensagem</li>
+            <li>Resposta cai na recepção</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quadro-moldura">
+        <div class="quadro-barra">
+          <div><strong>Funil de vendas da recepção</strong><small>Cada conversa da Carol vira um cartão. Nomes de hóspedes trocados.</small></div>
+          <button class="btn btn-contorno" type="button" data-abre-dialogo="dialogo-funil" style="min-height:40px;padding:6px 14px;font-size:.9rem">Ampliar o painel</button>
+        </div>
+        {{quadro}}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="secao" id="perguntas" aria-labelledby="faq-h2">
+    <div class="container">
+      <div class="cabeca">
+        <span class="rotulo">Perguntas frequentes</span>
+        <h2 id="faq-h2">O que perguntam sobre a Carol.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Robô no WhatsApp não afasta o hóspede?</summary>
+          <div class="resposta"><p>Menu de robô afasta: “digite 1 para reservas”. A Carol conversa normalmente, entende a pergunta como ela vem e responde com preço e vaga reais. Se o hóspede pedir uma pessoa, a conversa vai para a equipe na hora.</p></div>
+        </details>
+        <details>
+          <summary>Ela pode inventar preço ou prometer algo que a hospedagem não faz?</summary>
+          <div class="resposta"><p>Não. Preço e vagas vêm do sistema da hospedagem e as condições vêm das suas regras. Pedido fora do padrão vai para o responsável, e a Carol só responde depois da autorização.</p></div>
+        </details>
+        <details>
+          <summary>Ela fecha a reserva sozinha?</summary>
+          <div class="resposta"><p>Ela conduz a conversa até o link de reserva, com datas e quarto preenchidos, e o hóspede conclui o pagamento no motor de reservas da hospedagem. A confirmação vem do sistema, e o CRM registra a reserva quando ela é confirmada.</p></div>
+        </details>
+        <details>
+          <summary>Preciso trocar de sistema ou de número de WhatsApp?</summary>
+          <div class="resposta"><p>Não é preciso trocar de sistema. A Carol trabalha com o que a hospedagem já usa, e no diagnóstico confirmamos como fica a conexão com o seu sistema e com o seu número.</p></div>
+        </details>
+        <details>
+          <summary>E os dados dos hóspedes?</summary>
+          <div class="resposta"><p>Ficam no CRM da sua hospedagem, usados para atender e, com autorização, para campanhas. Toda campanha tem a opção de sair, e quem sai não recebe mais mensagens.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA + FORMULÁRIO ===================== -->
+  <section class="secao secao-escura" id="demonstracao" aria-labelledby="demo-h2">
+    <div class="container diagnostico-grade">
+      <div>
+        <span class="rotulo">Demonstração</span>
+        <h2 id="demo-h2">Veja a Carol respondendo com os quartos e os preços da sua hospedagem.</h2>
+        <ul class="depois" aria-label="O que acontece depois">
+          <li><b>Agora</b><span>Você chama no WhatsApp ou manda os dados pelo formulário.</span></li>
+          <li><b>Em seguida</b><span>Um especialista da Coral entra em contato o mais breve possível.</span></li>
+          <li><b>Na conversa</b><span>Mostramos a Carol atendendo e vemos como ela se conecta ao seu sistema. Sem compromisso.</span></li>
+        </ul>
+        <div class="diagnostico-wa">
+          <a class="btn btn-agua" data-wa="tech-final" data-wa-msg="Olá! Quero ver a Carol atendendo o WhatsApp da minha hospedagem." href="https://wa.me/5581991351085">Pedir a demonstração no WhatsApp</a>
+        </div>
+        <p style="margin-top:var(--s6)"><a class="link-seta" href="/">Com a consultoria da Coral, a Carol vende pelo preço que o especialista definiu</a></p>
+      </div>
+      {{formulario:tech}}
+    </div>
+  </section>
+
+  <!-- Diálogo: painel ampliado -->
+  <dialog class="dialogo" id="dialogo-funil" aria-labelledby="dialogo-funil-titulo">
+    <div class="dialogo-caixa">
+      <div class="dialogo-topo">
+        <h2 id="dialogo-funil-titulo">Funil de vendas da recepção</h2>
+        <button class="fechar" type="button" data-fecha-dialogo aria-label="Fechar o painel ampliado">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      {{quadro}}
+    </div>
+  </dialog>
+</main>

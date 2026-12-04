@@ -1,0 +1,50 @@
+<!--META
+{
+  "saida": "contato/index.html",
+  "caminho": "/contato/",
+  "chave": "contato",
+  "tipo_pagina": "ContactPage",
+  "titulo": "Contato e diagnóstico sem custo | Coral",
+  "descricao": "Fale com a Coral pelo WhatsApp ou peça o diagnóstico sem custo da sua pousada ou hotel. Um especialista entra em contato o mais breve possível.",
+  "migalhas": [["Início", "/"], ["Contato", "/contato/"]],
+  "schema": ["organizacao", "site"]
+}
+-->
+<main id="conteudo">
+  <section class="pagina-topo">
+    <div class="container">
+      {{migalhas}}
+      <h1>Fale com a Coral.</h1>
+      <p class="lead">O caminho mais rápido é o WhatsApp. Se preferir, deixe os dados no formulário e um especialista entra em contato o mais breve possível.</p>
+    </div>
+  </section>
+  <section class="secao secao-escura" aria-label="Formas de contato" style="padding-top:var(--s7)">
+    <div class="container diagnostico-grade">
+      <div>
+        <h2 class="sr-only">Formas de contato</h2>
+        <a class="btn btn-agua" data-wa="contato" data-wa-msg="Olá! Vim pela página de contato da Coral e quero conversar sobre a minha hospedagem." href="https://wa.me/5581991351085">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+          Conversar no WhatsApp
+        </a>
+        <ul class="depois" aria-label="Outros contatos" style="margin-top:var(--s7)">
+          <li><b>WhatsApp</b><span>(81) 99135-1085</span></li>
+          <li><b>E-mail</b><span><a href="mailto:Coral.consultoriahoteleira@gmail.com" style="color:#fff">Coral.consultoriahoteleira@gmail.com</a></span></li>
+          <li><b>Instagram</b><span><a href="https://www.instagram.com/consultoriacoral/" rel="noopener" target="_blank" style="color:#fff">@consultoriacoral</a></span></li>
+          <li><b>LinkedIn</b><span><a href="https://www.linkedin.com/company/coral-consultoria-hoteleira/" rel="noopener" target="_blank" style="color:#fff">Coral Consultoria Hoteleira</a></span></li>
+          <li><b>Onde</b><span>Atendimento remoto em todo o Brasil</span></li>
+        </ul>
+      </div>
+      {{formulario:contato}}
+    </div>
+  </section>
+  <section class="secao" aria-labelledby="antes-h2">
+    <div class="container">
+      <h2 id="antes-h2">Antes de conversar, se quiser</h2>
+      <div class="cartoes-links">
+        <a href="/#especialista"><strong>Como o especialista trabalha</strong>Rotina diária, campanhas e reuniões.</a>
+        <a href="/#calculadora"><strong>Faça a conta do seu potencial</strong>Quanto a sua hospedagem pode vender a mais.</a>
+        <a href="/coral-tech/"><strong>Conheça a Carol</strong>Atendimento no WhatsApp, 24 horas.</a>
+      </div>
+    </div>
+  </section>
+</main>
