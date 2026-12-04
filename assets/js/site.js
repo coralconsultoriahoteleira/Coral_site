@@ -10,8 +10,9 @@
   /* ---------- Configuração ---------- */
   var CORAL = window.CORAL = {
     whatsapp: '5581991351085',
-    // Destino do formulário (painel/CRM da Coral). Vazio = protótipo sem envio.
-    leadEndpoint: '',
+    // Destino do formulário: Edge Function site-lead (Supabase), que grava em
+    // site_leads e avisa o time por e-mail. Fonte em _src/funcoes/site-lead.
+    leadEndpoint: 'https://ysjfexcqbwsxwksyevwt.supabase.co/functions/v1/site-lead',
     analytics: {
       ga4: 'G-N1H80STR33',
       ads: 'AW-18394296607',
@@ -354,7 +355,7 @@
       });
       function mensagemDe(campo) {
         if (campo.validity.valueMissing) return campo.getAttribute('data-msg-falta') || 'Preencha este campo.';
-        if (campo.type === 'tel' && campo.value.replace(/\D/g, '').length < 10) return 'Informe o WhatsApp com DDD, por exemplo (81) 99999-9999.';
+        if (campo.type === 'tel' && !/^[1-9][1-9](9\d{8}|[2-8]\d{7})$/.test(campo.value.replace(/\D/g, ''))) return 'Informe o WhatsApp com DDD, por exemplo (81) 99999-9999.';
         if (campo.type === 'email' && campo.validity.typeMismatch) return 'Confira o e-mail: falta algo como @ ou .com.';
         return '';
       }
@@ -398,21 +399,32 @@
         dados.pagina = location.pathname;
         dados.origem = origem();
         dados.consentimento_em = new Date().toISOString();
+        // Liga o pedido à visita só quando a medição foi aceita (a chave só existe nesse caso).
+        try { var vk = localStorage.getItem('coral_visitor_key'); if (vk) dados.visitor_key = vk; } catch (e2) {}
 
         if (!CORAL.leadEndpoint) {
           mostraAviso('info', 'Este protótipo ainda não está ligado ao painel da Coral, então os dados não foram enviados. ' +
             'Para não perder seu pedido, fale com a gente pelo WhatsApp.', true);
           return;
         }
+        if (botao.disabled) return;
         botao.classList.add('carregando'); botao.disabled = true;
-        fetch(CORAL.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) })
+        var controle = typeof AbortController === 'function' ? new AbortController() : null;
+        var limite = controle ? setTimeout(function () { controle.abort(); }, 15000) : null;
+        fetch(CORAL.leadEndpoint, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados),
+          signal: controle ? controle.signal : undefined
+        })
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r; })
           .then(function () {
+            clearTimeout(limite);
             track('form_submit', { formulario: dados.formulario });
             location.href = '/obrigado/';
           })
           .catch(function () {
+            clearTimeout(limite);
             botao.classList.remove('carregando'); botao.disabled = false;
+            track('form_error', { formulario: dados.formulario });
             mostraAviso('erro', 'Não conseguimos enviar agora. Seus dados continuam aqui; tente de novo ou fale pelo WhatsApp.', true);
           });
       });

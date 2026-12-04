@@ -616,6 +616,7 @@ fieldset.campo legend { margin-bottom: var(--s2); padding: 0; }
 .consentimento { display: grid; grid-template-columns: 24px 1fr; gap: var(--s3); align-items: start; font-size: .9rem; color: var(--pedra); margin-top: var(--s5); }
 .consentimento input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--marinho); }
 .form-cartao .btn { width: 100%; margin-top: var(--s5); }
+.campo-isca { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 .form-aviso { margin-top: var(--s4); border-radius: var(--r2); padding: var(--s4); font-size: .95rem; display: grid; gap: var(--s3); }
 .form-aviso.erro { background: var(--erro-bg); color: var(--erro); }
 .form-aviso.info { background: var(--ambar-bg); color: #5C3A00; }
