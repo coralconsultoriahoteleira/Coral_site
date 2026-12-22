@@ -1,6 +1,6 @@
 # Coral Consultoria Hoteleira
 
-> Consultoria hoteleira para pousadas e hotéis de pequeno porte em todo o Brasil, com atendimento remoto. Um especialista dedicado da Coral cuida do comercial da hospedagem todos os dias: preço da diária, Booking, Decolar e demais canais, campanhas e venda direta. O dono continua cuidando da operação. A Coral também oferece a Carol, chatbot de WhatsApp com CRM para hospedagens.
+> Consultoria hoteleira para pousadas e hotéis de pequeno e médio porte, inclusive pousadas de poucos quartos, em todo o Brasil, com atendimento remoto. Um especialista dedicado da Coral cuida do comercial da hospedagem todos os dias: preço da diária, Booking, Decolar e demais canais, campanhas e venda direta. O dono continua cuidando da operação. A Coral também oferece a Carol, chatbot de WhatsApp com CRM para hospedagens.
 
 ## Consultoria (revenue management para pousadas e hotéis)
 
