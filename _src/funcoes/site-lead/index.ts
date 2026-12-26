@@ -240,7 +240,43 @@ async function avisaPorEmail(l: Lead, id: string, quando: Date): Promise<"enviad
   }
 }
 
+// Leitura dos pedidos pelo serviço Comercial (?comercial=pendentes|entregues). Só entra quem traz o segredo
+// próprio dele, do qual o banco guarda apenas o sha256. Para os demais, a resposta é a de um endereço que não existe.
+async function comercial(req: Request, acao: string): Promise<Response> {
+  const nada = () => new Response("Not Found", { status: 404 });
+  const json = (corpo: unknown) => new Response(JSON.stringify(corpo), { headers: { "Content-Type": "application/json" } });
+  if (req.method !== "POST" || (acao !== "pendentes" && acao !== "entregues")) return nada();
+  const segredo = req.headers.get("x-coral-segredo") ?? "";
+  if (segredo.length < 32 || segredo.length > 200) return nada();
+  const { data: guardado } = await supabase.from("comercial_segredo").select("hash").eq("id", 1).maybeSingle();
+  if (!guardado || guardado.hash !== await sha256(segredo)) return nada();
+
+  if (acao === "pendentes") {
+    const { data, error } = await supabase.from("site_leads")
+      .select("id,criado_em,formulario,nome,hospedagem,whatsapp,cidade,quartos,email,dor,pagina,origem")
+      .is("entregue_comercial_em", null).order("criado_em").limit(50);
+    if (error) return new Response("", { status: 503 });
+    return json({ pedidos: data });
+  }
+  let ids: unknown;
+  try {
+    ids = (await req.json()).ids;
+  } catch {
+    return nada();
+  }
+  if (!Array.isArray(ids) || ids.length > 50 || !ids.every((i) => typeof i === "string" && /^[0-9a-f-]{36}$/.test(i))) {
+    return nada();
+  }
+  const { error } = await supabase.from("site_leads")
+    .update({ entregue_comercial_em: new Date().toISOString() }).in("id", ids).is("entregue_comercial_em", null);
+  if (error) return new Response("", { status: 503 });
+  return json({ ok: true });
+}
+
 Deno.serve(async (req: Request) => {
+  const acao = new URL(req.url).searchParams.get("comercial");
+  if (acao !== null) return comercial(req, acao);
+
   const origem = req.headers.get("origin");
 
   if (req.method === "OPTIONS") {

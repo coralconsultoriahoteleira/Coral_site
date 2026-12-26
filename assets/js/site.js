@@ -11,6 +11,8 @@
   var CORAL = window.CORAL = {
     // Um número por área: Consultoria e Coral Tech (Carol). Na página da Coral Tech
     // o padrão é o da Tech; data-wa-linha num link força uma das duas.
+    // É o único lugar com os números: o _src/build.py lê esta linha e a leva para as
+    // páginas. Para trocar, mude aqui e rode o build.
     whatsapp: { consultoria: '5581991351085', tech: '5581992424331' },
     // Destino do formulário: Edge Function site-lead (Supabase), que grava em
     // site_leads e avisa o time por e-mail. Fonte em _src/funcoes/site-lead.
@@ -122,9 +124,9 @@
   function linkWhats(msg, local, linha) {
     linha = linha || (pagina === 'tech' ? 'tech' : 'consultoria');
     var o = origem(), partes = [];
-    if (o.utm_source) partes.push(o.utm_source);
-    if (o.utm_medium) partes.push(o.utm_medium);
-    if (o.utm_campaign) partes.push(o.utm_campaign);
+    // fonte/meio/campanha/conteudo. O conteúdo (peca-12) fica sempre na quarta posição.
+    if (o.utm_content) partes = [o.utm_source || '-', o.utm_medium || '-', o.utm_campaign || '-', o.utm_content];
+    else partes = [o.utm_source, o.utm_medium, o.utm_campaign].filter(Boolean);
     var codigo = '[' + pagina + ':' + local + (partes.length ? ' · ' + partes.join('/') : '') + ']';
     return 'https://wa.me/' + (CORAL.whatsapp[linha] || CORAL.whatsapp.consultoria) + '?text=' + encodeURIComponent(msg + '\n\n' + codigo);
   }

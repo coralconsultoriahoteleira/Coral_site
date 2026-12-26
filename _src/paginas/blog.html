@@ -1,0 +1,29 @@
+<!--META
+{
+  "saida": "blog/index.html",
+  "caminho": "/blog/",
+  "chave": "blog",
+  "tipo_pagina": "CollectionPage",
+  "titulo": "Blog para donos de pousadas e hotéis | Coral",
+  "descricao": "Preço da diária, canais de venda, reserva direta e atendimento, explicados em linguagem simples para quem cuida de uma pousada ou hotel.",
+  "migalhas": [["Início", "/"], ["Blog", "/blog/"]],
+  "schema": ["organizacao", "site"]
+}
+-->
+<main id="conteudo">
+  <section class="pagina-topo">
+    <div class="container">
+      {{migalhas}}
+      <h1>Para vender melhor a sua pousada ou hotel.</h1>
+      <p class="lead">Preço da diária, canais de venda, reserva direta e atendimento, em linguagem simples.</p>
+    </div>
+  </section>
+  <section class="secao secao-branca" style="padding-top:var(--s7)" aria-labelledby="artigos-h2">
+    <div class="container">
+      <h2 id="artigos-h2" class="sr-only">Artigos</h2>
+      <div class="cartoes-links" style="margin-top:0">
+{{artigos}}
+      </div>
+    </div>
+  </section>
+</main>
