@@ -64,6 +64,7 @@ const PAGINAS: Record<string, string> = {
   "/contato/": "Contato",
 };
 const CHAVES_ORIGEM = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"];
+const CODIGOS_DE_CLIQUE = ["gclid", "fbclid"];   // cortados, não servem: ou vão inteiros ou não vão
 
 function cabecalhos(origem: string | null): Record<string, string> {
   const h: Record<string, string> = {
@@ -147,7 +148,7 @@ function valida(b: Record<string, unknown>): { lead?: Lead; erro?: string } {
   const origem: Record<string, string> = {};
   if (b.origem && typeof b.origem === "object" && !Array.isArray(b.origem)) {
     for (const k of CHAVES_ORIGEM) {
-      const v = texto((b.origem as Record<string, unknown>)[k], 80);
+      const v = texto((b.origem as Record<string, unknown>)[k], CODIGOS_DE_CLIQUE.includes(k) ? 500 : 80);
       if (v) origem[k] = v;
     }
   }
@@ -346,5 +347,6 @@ Deno.serve(async (req: Request) => {
     .eq("id", novo.id);
   if (erroAviso) console.error("marcar_aviso_falhou", erroAviso);
 
-  return resposta({ ok: true }, 200, origem);
+  // Só o pedido novo leva o id: com ele, a página de obrigado oferece a escolha do horário.
+  return resposta({ ok: true, id: novo.id }, 200, origem);
 });

@@ -17,10 +17,14 @@
     // Destino do formulário: Edge Function site-lead (Supabase), que grava em
     // site_leads e avisa o time por e-mail. Fonte em _src/funcoes/site-lead.
     leadEndpoint: 'https://ysjfexcqbwsxwksyevwt.supabase.co/functions/v1/site-lead',
+    // Onde quem acabou de pedir escolhe o horário da reunião; no fim vai o id do pedido.
+    escolher: 'https://painel.consultoriacoral.com.br/comercial-publico/escolher/',
     analytics: {
       ga4: 'G-N1H80STR33',
       ads: 'AW-18394296607',
       clarity: 'xneyxfmval',
+      // Número do pixel da Meta (Gerenciador de Eventos). Vazio, nada da Meta carrega. É o único lugar com ele.
+      metaPixel: '',
       // Funil próprio da Coral (Supabase), o mesmo tracking.js do site atual.
       funil: {
         src: '/assets/js/tracking.js',
@@ -52,7 +56,7 @@
   (function guardaOrigem() {
     try {
       var q = new URLSearchParams(location.search), o = {}, achou = false;
-      CHAVES_ORIGEM.forEach(function (k) { if (q.get(k)) { o[k] = q.get(k).slice(0, 80); achou = true; } });
+      CHAVES_ORIGEM.forEach(function (k) { if (q.get(k)) { o[k] = q.get(k).slice(0, /clid$/.test(k) ? 500 : 80); achou = true; } });
       if (!achou && !sessionStorage.getItem('coral_origem') && document.referrer) {
         var host = new URL(document.referrer).hostname;
         if (host && host !== location.hostname && host.indexOf('consultoriacoral') === -1) { o.utm_source = host; o.utm_medium = 'referral'; achou = true; }
@@ -75,7 +79,28 @@
   }
   var medicaoCarregada = false;
   function carregaScript(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
+  // Pixel da Meta: só para quem aceitou tudo, só na página de obrigado, que não tem formulário, e uma vez por pedido novo.
+  // Leva o número do pedido como identificador e nada da pessoa.
+  function avisaMeta(c) {
+    var numero = CORAL.analytics.metaPixel, id = '';
+    if (!numero || !c || !c.marketing || pagina !== 'obrigado') return;
+    if (CORAL.analytics.hosts.indexOf(location.hostname) === -1) return;
+    try { id = sessionStorage.getItem('coral_lead') || ''; sessionStorage.removeItem('coral_lead'); } catch (e) { return; }
+    if (!/^[0-9a-f-]{36}$/.test(id)) return;
+    // O clique no anúncio chegou em outra página: o cookie da Meta guarda o código dele. Com 500 letras, veio cortado.
+    var clique = origem().fbclid || '';
+    if (/^[\w-]+$/.test(clique) && clique.length < 500 && document.cookie.indexOf('.' + clique) === -1) {
+      document.cookie = '_fbc=fb.1.' + Date.now() + '.' + clique + '; path=/; max-age=7776000; SameSite=Lax; Secure';
+    }
+    var f = window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); };
+    window._fbq = f; f.push = f; f.loaded = true; f.version = '2.0'; f.queue = [];
+    carregaScript('https://connect.facebook.net/en_US/fbevents.js');
+    f('set', 'autoConfig', false, numero);   // sem o envio automático de cliques e dados da página
+    f('init', numero);
+    f('track', 'Lead', {}, { eventID: id });
+  }
   function aplicaConsent(c) {
+    avisaMeta(c);
     if (!c || medicaoCarregada) return;
     if (CORAL.analytics.hosts.indexOf(location.hostname) === -1) return;
     if (!c.estatistica && !c.marketing) return;
@@ -423,9 +448,10 @@
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados),
           signal: controle ? controle.signal : undefined
         })
-          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r; })
-          .then(function () {
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json().catch(function () { return {}; }); })
+          .then(function (r) {
             clearTimeout(limite);
+            guardaPedido(r && r.id);
             track('form_submit', { formulario: dados.formulario });
             location.href = '/obrigado/';
           })
@@ -454,6 +480,26 @@
     });
   }
 
+  /* ---------- Página de obrigado: escolher o horário da reunião ---------- */
+  // O id fica só na sessão, fora do endereço. Só vai à Meta, como identificador, se a pessoa aceitou tudo. Sem ele, a página continua com o WhatsApp.
+  function guardaPedido(id) {
+    try {
+      // coral_lead é o aviso à Meta que ainda não saiu (avisaMeta).
+      ['coral_pedido', 'coral_lead'].forEach(function (k) { if (id) sessionStorage.setItem(k, id); else sessionStorage.removeItem(k); });
+    } catch (e) { /* sem sessionStorage: a página de obrigado fica só com o WhatsApp */ }
+  }
+  function montaEscolha() {
+    var com = $('[data-com-escolha]'), id = '';
+    if (!com) return;
+    try { id = sessionStorage.getItem('coral_pedido') || ''; } catch (e) {}
+    if (!/^[0-9a-f-]{36}$/.test(id)) return;
+    var a = $('[data-escolher]', com);
+    a.href = CORAL.escolher + id;
+    a.addEventListener('click', function () { track('escolher_horario_click'); });
+    com.hidden = false;
+    $('[data-sem-escolha]').hidden = true;
+  }
+
   /* ---------- Diálogo (lightbox): foco preso, ESC fecha, foco volta ---------- */
   function montaDialogos() {
     $$('[data-abre-dialogo]').forEach(function (b) {
@@ -476,6 +522,7 @@
   montaMarcas();
   montaCalculadora();
   montaFormularios();
+  montaEscolha();
   montaDialogos();
   $$('[data-ano]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
 })();
